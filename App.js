@@ -15,6 +15,14 @@ export default function App() {
           <Text style={styles.fabtext}>+</Text>
         </TouchableOpacity>
       </View>
+
+      <View style={styles.taskView}>
+        <Text style={styles.taskTitle}>Things we done ☑️ :</Text>
+       <View>
+        /*pause at here 35:55*/
+       </View>
+      
+      </View>
     </SafeAreaView>
   );
 }
@@ -32,6 +40,7 @@ const styles = StyleSheet.create({
     padding: 20,
     
   },
+
   fabutton: {
     marginLeft: 10,
     height: 60,
@@ -46,5 +55,14 @@ const styles = StyleSheet.create({
   fabtext: {
     fontSize: 20,
     color: "#fff",
+  },
+  taskTitle: {
+    color: "#fff",
+    fontWeight: "bold",
+    fontSize: 22,
+    marginLeft: 20,
+  },
+  taskView: {
+    marginTop: 20,
   },
 });

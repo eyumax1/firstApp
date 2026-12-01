@@ -1,12 +1,15 @@
 import { View, Text, TextInput, button, Stylesheet } from "react-native";
 export default function app() {
+  function addTask() {
+    console.log("Task added");
+  }
   return (
     <view style={style.container}>
       <text style={style.title}>My Tasks</text>
       <view style={style.divider} />
       <view style={{flexDirection:"row", marginTop: 20,width:"80%",borderWidth:1,borderRadius:7,borderColor:"#b1aeae",}}>
       <TextInput placeholder="Enter a new task..." style={{flex:1,}} />
-      <button title="Add Task" />
+      <button title="Add Task" onPress= {addTask()} />
       </view>
     </view>
   );

@@ -1,34 +1,50 @@
-import { View, Text, TextInput, button, Stylesheet } from "react-native";
-export default function app() {
-  function addTask() {
-    console.log("Task added");
-  }
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { TextInput } from "react-native-paper";
+export default function App() {
   return (
-    <view style={style.container}>
-      <text style={style.title}>My Tasks</text>
-      <view style={style.divider} />
-      <view style={{flexDirection:"row", marginTop: 20,width:"80%",borderWidth:1,borderRadius:7,borderColor:"#b1aeae",}}>
-      <TextInput placeholder="Enter a new task..." style={{flex:1,}} />
-      <button title="Add Task" onPress= {addTask()} />
-      </view>
-    </view>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.viewFlex}>
+        <TextInput
+          placeholder="Enter task ..."
+          mode="outlined"
+          label="Task"
+          style={styles.input}
+        />
+        <TouchableOpacity style={styles.fabutton}>
+          <Text style={styles.fabtext}>+</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
-const style = Stylesheet.create({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
-    alignItems: "center",
+    backgroundColor: "hsl(259, 82%, 22%)",
+  },
+  input: {
+    
+    flex:1
+  },
+  viewFlex: {
+    flexDirection: "row",
+    padding: 20,
+    
+  },
+  fabutton: {
+    marginLeft: 10,
+    height: 60,
+    width: 60,
+    borderWidth: 1,
+    borderRadius: 30,
     justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "transparent",
+    borderColor: "#fff",
   },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-  },
-  divider: {
-    height: 1,
-    backgroundColor: "#b1aeae",
-    width: "80%",
-    marginTop: 20,
+  fabtext: {
+    fontSize: 20,
+    color: "#fff",
   },
 });

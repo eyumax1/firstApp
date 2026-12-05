@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
+import {useState} from "react";
 export default function App() {
   return (
     <SafeAreaView style={styles.container}>
@@ -19,12 +20,11 @@ export default function App() {
       <View style={styles.taskView}>
         <Text style={styles.taskTitle}>Things we done ☑️ :</Text>
 
-     <View >
-       <Text style={styles.tasklist}>1. Buy groceries</Text>
-        <Text style={styles.tasklist}>2. Clean the house</Text>
-        <Text style={styles.tasklist}>3. Walk the dog</Text>
-       </View>
-      
+        <View>
+          <Text style={styles.tasklist}>1. Buy groceries</Text>
+          <Text style={styles.tasklist}>2. Clean the house</Text>
+          <Text style={styles.tasklist}>3. Walk the dog</Text>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -35,13 +35,11 @@ const styles = StyleSheet.create({
     backgroundColor: "hsl(259, 82%, 22%)",
   },
   input: {
-    
-    flex:1
+    flex: 1,
   },
   viewFlex: {
     flexDirection: "row",
     padding: 20,
-    
   },
 
   fabutton: {

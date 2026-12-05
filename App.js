@@ -18,8 +18,11 @@ export default function App() {
 
       <View style={styles.taskView}>
         <Text style={styles.taskTitle}>Things we done ☑️ :</Text>
-       <View>
-        /*pause at here 35:55*/
+
+     <View >
+       <Text style={styles.tasklist}>1. Buy groceries</Text>
+        <Text style={styles.tasklist}>2. Clean the house</Text>
+        <Text style={styles.tasklist}>3. Walk the dog</Text>
        </View>
       
       </View>
@@ -64,5 +67,11 @@ const styles = StyleSheet.create({
   },
   taskView: {
     marginTop: 20,
+  },
+  tasklist: {
+    marginLeft: 20,
+    fontSize: 18,
+    color: "#fff",
+    fontWeight: "semi-bold",
   },
 });

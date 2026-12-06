@@ -2,7 +2,26 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
 import {useState} from "react";
+import FocusTime from "./components/focusTime";
+
 export default function App() {
+    const [tasks,setTasks]=useState([]);
+    const [task,setTask]=useState("");
+    const [switchScreen,setSwitchScreen]=useState(false);
+    const [selectedTask,setSelectedTask]=useState("")
+    
+    const changeScreen =()=>{
+      setSwitchScreen(!switchScreen);
+
+    };
+    
+
+    if(switchScreen){
+      return <FocusTime focusTask={selectedTask} onBack={changeScreen} />;
+    }
+
+  
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.viewFlex}>
@@ -11,6 +30,8 @@ export default function App() {
           mode="outlined"
           label="Task"
           style={styles.input}
+          value={task}
+          onChangeText={handleTextChange}
         />
         <TouchableOpacity style={styles.fabutton}>
           <Text style={styles.fabtext}>+</Text>
@@ -25,10 +46,13 @@ export default function App() {
           <Text style={styles.tasklist}>2. Clean the house</Text>
           <Text style={styles.tasklist}>3. Walk the dog</Text>
         </View>
+
       </View>
+
     </SafeAreaView>
   );
-}
+ }
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,

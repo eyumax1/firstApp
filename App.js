@@ -1,26 +1,31 @@
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextInput } from "react-native-paper";
-import {useState} from "react";
+import { useState } from "react";
 import FocusTime from "./components/focusTime";
 
 export default function App() {
-    const [tasks,setTasks]=useState([]);
-    const [task,setTask]=useState("");
-    const [switchScreen,setSwitchScreen]=useState(false);
-    const [selectedTask,setSelectedTask]=useState("")
-    
-    const changeScreen =()=>{
-      setSwitchScreen(!switchScreen);
+  const [tasks, setTasks] = useState([]);
+  const [task, setTask] = useState("");
+  const [switchScreen, setSwitchScreen] = useState(false);
+  const [selectedTask, setSelectedTask] = useState("");
 
-    };
-    
+  const changeScreen = () => {
+    setSwitchScreen(!switchScreen);
+  };
+  const addTask = () => {
+    const trimmed = task.trim();
 
-    if(switchScreen){
-      return <FocusTime focusTask={selectedTask} onBack={changeScreen} />;
+    if (trimmed.length > 0) {
+      setTasks(prev=>[...prev, trimmed]);
+      setTask("");
+      setSelectedTask(trimmed);
     }
+  };
 
-  
+  if (switchScreen) {
+    return <FocusTime focusTask={selectedTask} onBack={changeScreen} />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -31,9 +36,15 @@ export default function App() {
           label="Task"
           style={styles.input}
           value={task}
-          onChangeText={handleTextChange}
+          onChangeText={(text) => setTask(text)}
         />
-        <TouchableOpacity style={styles.fabutton}>
+        <TouchableOpacity
+          style={styles.fabutton}
+          onPress={() => {
+            addTask();
+            changeScreen();
+          }}
+        >
           <Text style={styles.fabtext}>+</Text>
         </TouchableOpacity>
       </View>
@@ -41,17 +52,16 @@ export default function App() {
       <View style={styles.taskView}>
         <Text style={styles.taskTitle}>Things we done ☑️ :</Text>
 
-        <View>
-          <Text style={styles.tasklist}>1. Buy groceries</Text>
-          <Text style={styles.tasklist}>2. Clean the house</Text>
-          <Text style={styles.tasklist}>3. Walk the dog</Text>
-        </View>
-
+        {tasks.map((task, index) => (
+          <Text key={index} style={styles.tasklist}>
+            
+             {task}
+          </Text>
+        ))}
       </View>
-
     </SafeAreaView>
   );
- }
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -96,4 +106,11 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "semi-bold",
   },
+  tassklist: {
+    fontWeight: "semi-bold",
+    fontSize: 18,
+    color: "#fff",
+    padding: 10,
+  },
 });
+ 

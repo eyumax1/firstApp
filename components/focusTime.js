@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from "reacr-native";
+import { View, Text, StyleSheet,TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState, useEffect } from "react";
 
@@ -19,14 +19,14 @@ export default function FocusTime({ focusTask, onBack }) {
       <View />
 
       <View>
-        <Text></Text>
+        <Text>{focusTask}</Text>
       </View>
 
       <TouchableOpacity>
         <Text>Start</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity>
+      <TouchableOpacity onPress={onBack}>
         <Text>Back</Text>
       </TouchableOpacity>
     </SafeAreaView>

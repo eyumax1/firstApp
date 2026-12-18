@@ -5,17 +5,36 @@ import { useState, useEffect } from "react";
 export default function FocusTime({ focusTask, onBack }) {
   const times = [600, 900, 1200]; //10,15,20 minutes in seconds
   const [isRunning, setIsRunning] = useState(false);
-  const [selectedTime, setSelectedTime] = useState(null);
+  const [selectedTime, setSelectedTime] = useState();
 
   const timeFormat = (times) => {
     const minutes = Math.floor(times / 60);
     const seconds = Math.floor(times % 60);
-    return `${minutes}:${seconds < 10 ? "0" : ""} ${seconds}`;
+    return `${minutes}:${seconds < 10 ? '0':''} ${seconds}`;
   };
+
+useEffect(()=>{
+  let intervalId;
+  if(isRunning){
+    
+    intervalId= setInterval(()=>{
+ setSelectedTime(prev=>prev-1);
+ },1000)
+  }
+ 
+else if(!isRunning||selectedTime<=0){
+  clearInterval(intervalId);
+ }
+ return ()=>clearInterval(intervalId);
+},[isRunning,selectedTime])
+
+
+
+//46.53
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.timerText}>{timeFormat(times[0])}</Text>
+      <Text style={styles.timerText}>{selectedTime? timeFormat(selectedTime):'00:00'}</Text>
 
       <Text style={styles.subTitle}>Focusing on:</Text>
 
@@ -35,15 +54,15 @@ export default function FocusTime({ focusTask, onBack }) {
           <TouchableOpacity
             key={index}
             style={styles.timeOptionButton}
-            onPress={() => {}}
+            onPress={() => setSelectedTime(times)}
           >
             <Text style={styles.timeOptionsText}>{timeFormat(times)}</Text>
           </TouchableOpacity>
         ))}
       </View>
 
-      <TouchableOpacity style={styles.startFab}onPress={()=>{}}>
-        <Text style={{color:'white',fontWeight:'bold',fontSize:25}}>{isRunning ? 'Paused' : 'Start'}</Text>
+      <TouchableOpacity style={styles.startFab}onPress={()=>{setIsRunning(!isRunning)}}>
+        <Text style={{color:'white',fontWeight:'bold',fontSize:25}}>{isRunning ? 'stop' : 'Start'}</Text>
       </TouchableOpacity>
 
       <TouchableOpacity  style={styles.backFab} onPress={onBack}>

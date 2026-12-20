@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity,Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState, useEffect } from "react";
 
@@ -10,31 +10,31 @@ export default function FocusTime({ focusTask, onBack }) {
   const timeFormat = (times) => {
     const minutes = Math.floor(times / 60);
     const seconds = Math.floor(times % 60);
-    return `${minutes}:${seconds < 10 ? '0':''} ${seconds}`;
+    return `${minutes}:${seconds < 10 ? "0" : ""} ${seconds}`;
   };
 
-useEffect(()=>{
-  let intervalId;
-  if(isRunning){
-    
-    intervalId= setInterval(()=>{
- setSelectedTime(prev=>prev-1);
- },1000)
-  }
- 
-else if(!isRunning||selectedTime<=0){
-  clearInterval(intervalId);
- }
- return ()=>clearInterval(intervalId);
-},[isRunning,selectedTime])
+  useEffect(() => {
+    let intervalId;
 
+    intervalId = setInterval(() => {
+      setSelectedTime((prev) => prev - 1);
+    }, 1000);
 
+    if (!isRunning || selectedTime <= 0) {
+      clearInterval(intervalId);
+    }
+    else if(selectedTime==0){
+      Alert.alert(`you've done ${focusTask} Good job, you've done it !!`)
+    }
+    return () => clearInterval(intervalId);
+  }, [isRunning, selectedTime]);
 
-//46.53
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.timerText}>{selectedTime? timeFormat(selectedTime):'00:00'}</Text>
+      <Text style={styles.timerText}>
+        {selectedTime ? timeFormat(selectedTime) : "00:00"}
+      </Text>
 
       <Text style={styles.subTitle}>Focusing on:</Text>
 
@@ -61,12 +61,21 @@ else if(!isRunning||selectedTime<=0){
         ))}
       </View>
 
-      <TouchableOpacity style={styles.startFab}onPress={()=>{setIsRunning(!isRunning)}}>
-        <Text style={{color:'white',fontWeight:'bold',fontSize:25}}>{isRunning ? 'stop' : 'Start'}</Text>
+      <TouchableOpacity
+        style={styles.startFab}
+        onPress={() => {
+          setIsRunning(!isRunning);
+        }}
+      >
+        <Text style={{ color: "white", fontWeight: "bold", fontSize: 25 }}>
+          {isRunning ? "stop" : "Start"}
+        </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity  style={styles.backFab} onPress={onBack}>
-        <Text style={{color:'white',fontWeight:'bold',fontSize:25}}>Back</Text>
+      <TouchableOpacity style={styles.backFab} onPress={onBack}>
+        <Text style={{ color: "white", fontWeight: "bold", fontSize: 25 }}>
+          Back
+        </Text>
       </TouchableOpacity>
     </SafeAreaView>
   );
@@ -116,26 +125,26 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 18,
   },
-  startFab:{
-    height:150,
-    width:150,
-    borderWidth:2,
-    borderRadius:75,
-    borderColor:'white',
-    alignItems:'center',
-    justifyContent:'center',
-    marginTop:50,
-    backgroundColor:'transparent',
+  startFab: {
+    height: 150,
+    width: 150,
+    borderWidth: 2,
+    borderRadius: 75,
+    borderColor: "white",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 50,
+    backgroundColor: "transparent",
   },
-   backFab:{
-    height:50,
-    width:100,
-    borderWidth:2,
-    borderRadius:25,
-    borderColor:'white',
-    alignItems:'center',
-    justifyContent:'center',
-    backgroundColor:'transparent',
-    marginTop:50
-  }
+  backFab: {
+    height: 50,
+    width: 100,
+    borderWidth: 2,
+    borderRadius: 25,
+    borderColor: "white",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "transparent",
+    marginTop: 50,
+  },
 });

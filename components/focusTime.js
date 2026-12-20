@@ -1,9 +1,10 @@
 import { View, Text, StyleSheet, TouchableOpacity,Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState, useEffect } from "react";
+import Toast from 'react-native-toast-message';
 
 export default function FocusTime({ focusTask, onBack }) {
-  const times = [600, 900, 1200]; //10,15,20 minutes in seconds
+  const times = [5, 900, 1200]; //10,15,20 minutes in seconds
   const [isRunning, setIsRunning] = useState(false);
   const [selectedTime, setSelectedTime] = useState();
 
@@ -13,18 +14,30 @@ export default function FocusTime({ focusTask, onBack }) {
     return `${minutes}:${seconds < 10 ? "0" : ""} ${seconds}`;
   };
 
+
+  const showToast=()=>{
+   Toast.show({
+    type:'success',
+    text1:`you have successfuly focused on ${focusTask}`,
+    text2:'good Job👏',
+   })
+  }
   useEffect(() => {
     let intervalId;
 
-    intervalId = setInterval(() => {
+if( isRunning && selectedTime > 0){
+  intervalId = setInterval(() => {
       setSelectedTime((prev) => prev - 1);
     }, 1000);
+}
+    
 
-    if (!isRunning || selectedTime <= 0) {
+    if (!isRunning || selectedTime < 0) {
       clearInterval(intervalId);
     }
     else if(selectedTime==0){
-      Alert.alert(`you've done ${focusTask} Good job, you've done it !!`)
+      showToast();
+      setIsRunning(false);
     }
     return () => clearInterval(intervalId);
   }, [isRunning, selectedTime]);
@@ -77,6 +90,7 @@ export default function FocusTime({ focusTask, onBack }) {
           Back
         </Text>
       </TouchableOpacity>
+      <Toast/>
     </SafeAreaView>
   );
 }

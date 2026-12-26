@@ -1,7 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity,Alert } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useState, useEffect } from "react";
 import Toast from 'react-native-toast-message';
+import { StatusBar } from "expo-status-bar";
 
 export default function FocusTime({ focusTask, onBack }) {
   const times = [5, 900, 1200]; //10,15,20 minutes in seconds
@@ -30,7 +31,6 @@ if( isRunning && selectedTime > 0){
       setSelectedTime((prev) => prev - 1);
     }, 1000);
 }
-    
 
     if (!isRunning || selectedTime < 0) {
       clearInterval(intervalId);
@@ -45,6 +45,8 @@ if( isRunning && selectedTime > 0){
 
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar style="light" />
+
       <Text style={styles.timerText}>
         {selectedTime ? timeFormat(selectedTime) : "00:00"}
       </Text>
